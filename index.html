@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pozalar — havolalar</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(120% 80% at 50% 0%, #2a1016 0%, #140a0d 55%, #0b0507 100%);
+    color: #f5eee8;
+    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 48px 22px 60px;
+  }
+  .avatar {
+    width: 96px; height: 96px; border-radius: 50%;
+    background: linear-gradient(140deg, #e0a3a3, #d4af82);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px; font-weight: 700; color: #2a1016;
+    box-shadow: 0 10px 30px rgba(224,163,163,.25);
+    margin-bottom: 18px;
+  }
+  h1 { font-size: 22px; font-weight: 700; letter-spacing: .2px; text-align: center; }
+  .sub { margin-top: 8px; font-size: 14px; color: #a8758c; text-align: center; line-height: 1.5; }
+  .links { width: 100%; max-width: 420px; margin-top: 30px; display: flex; flex-direction: column; gap: 12px; }
+  a.btn {
+    display: flex; align-items: center; gap: 14px;
+    padding: 17px 20px; border-radius: 14px;
+    background: rgba(255,255,255,.055);
+    border: 1px solid rgba(224,163,163,.22);
+    color: #f5eee8; text-decoration: none;
+    font-size: 16px; font-weight: 600;
+    transition: transform .12s ease, background .12s ease;
+  }
+  a.btn:active { transform: scale(.98); background: rgba(255,255,255,.10); }
+  a.btn .ico { width: 26px; text-align: center; font-size: 19px; }
+  a.btn.primary {
+    background: linear-gradient(135deg, #e0a3a3, #c98a8a);
+    color: #2a1016; border: none;
+  }
+  a.btn.primary .ico { color: #2a1016; }
+  .foot { margin-top: 34px; font-size: 12px; color: #6d4a55; letter-spacing: .12em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+  <div class="avatar">P</div>
+  <h1>Pozalar</h1>
+  <div class="sub">Er-xotin uchun yaqinlik va pozalar.<br>Har kuni bitta maslahat.</div>
+
+  <div class="links">
+    <a class="btn primary" href="https://t.me/CHANGE_TELEGRAM" target="_blank" rel="noopener">
+      <span class="ico">✈</span> Telegram kanal
+    </a>
+    <a class="btn" href="https://www.instagram.com/jinsiy_fantaziyaaa" target="_blank" rel="noopener">
+      <span class="ico">◎</span> Instagram
+    </a>
+    <a class="btn" href="https://t.me/CHANGE_TELEGRAM" target="_blank" rel="noopener">
+      <span class="ico">★</span> Yangi pozalar
+    </a>
+    <a class="btn" href="https://t.me/CHANGE_ADMIN" target="_blank" rel="noopener">
+      <span class="ico">✎</span> Bog'lanish
+    </a>
+  </div>
+
+  <div class="foot">Pozalar · 2026</div>
+</body>
+</html>
