@@ -2,68 +2,129 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#140a0d">
 <title>Pozalar — havolalar</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  body {
-    min-height: 100vh;
-    background: radial-gradient(120% 80% at 50% 0%, #2a1016 0%, #140a0d 55%, #0b0507 100%);
-    color: #f5eee8;
-    font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    display: flex; flex-direction: column; align-items: center;
-    padding: 48px 22px 60px;
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  :root{
+    --bg:#140a0d; --bg2:#0b0507; --wine:#2a1016;
+    --rose:#e0a3a3; --gold:#d4af82; --cream:#f5eee8;
+    --line:rgba(224,163,163,.20); --glass:rgba(255,255,255,.055);
   }
-  .avatar {
-    width: 96px; height: 96px; border-radius: 50%;
-    background: linear-gradient(140deg, #e0a3a3, #d4af82);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 40px; font-weight: 700; color: #2a1016;
-    box-shadow: 0 10px 30px rgba(224,163,163,.25);
-    margin-bottom: 18px;
+  html,body{min-height:100%}
+  body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    display:flex;flex-direction:column;align-items:center;
+    padding:0 0 46px;
   }
-  h1 { font-size: 22px; font-weight: 700; letter-spacing: .2px; text-align: center; }
-  .sub { margin-top: 8px; font-size: 14px; color: #a8758c; text-align: center; line-height: 1.5; }
-  .links { width: 100%; max-width: 420px; margin-top: 30px; display: flex; flex-direction: column; gap: 12px; }
-  a.btn {
-    display: flex; align-items: center; gap: 14px;
-    padding: 17px 20px; border-radius: 14px;
-    background: rgba(255,255,255,.055);
-    border: 1px solid rgba(224,163,163,.22);
-    color: #f5eee8; text-decoration: none;
-    font-size: 16px; font-weight: 600;
-    transition: transform .12s ease, background .12s ease;
+  .cover{
+    width:100%;max-width:560px;height:190px;position:relative;
+    background:
+      radial-gradient(120% 140% at 20% 0%, #4a1a26 0%, #2a1016 45%, #140a0d 100%),
+      url("cover.png") center/cover no-repeat;
+    border-radius:0 0 26px 26px;
+    overflow:hidden;
   }
-  a.btn:active { transform: scale(.98); background: rgba(255,255,255,.10); }
-  a.btn .ico { width: 26px; text-align: center; font-size: 19px; }
-  a.btn.primary {
-    background: linear-gradient(135deg, #e0a3a3, #c98a8a);
-    color: #2a1016; border: none;
+  .cover:after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(20,10,13,.05),rgba(20,10,13,.85));
   }
-  a.btn.primary .ico { color: #2a1016; }
-  .foot { margin-top: 34px; font-size: 12px; color: #6d4a55; letter-spacing: .12em; text-transform: uppercase; }
+  .wrap{width:100%;max-width:460px;padding:0 20px;display:flex;flex-direction:column;align-items:center}
+  .avatar{
+    width:104px;height:104px;border-radius:50%;margin-top:-52px;
+    background:linear-gradient(140deg,#e0a3a3,#d4af82);
+    display:flex;align-items:center;justify-content:center;
+    font-size:44px;font-weight:800;color:#2a1016;
+    border:3px solid var(--bg);
+    box-shadow:0 12px 34px rgba(224,163,163,.28);
+    position:relative;z-index:2;
+  }
+  h1{font-size:23px;font-weight:800;letter-spacing:.2px;margin-top:14px;text-align:center}
+  .sub{margin-top:9px;font-size:14.5px;line-height:1.55;color:#b58a9a;text-align:center;max-width:340px}
+  .links{width:100%;margin-top:26px;display:flex;flex-direction:column;gap:12px}
+  a.btn{
+    display:flex;align-items:center;gap:14px;
+    padding:16px 18px;border-radius:15px;
+    background:var(--glass);
+    border:1px solid var(--line);
+    color:var(--cream);text-decoration:none;font-size:16px;font-weight:650;
+    backdrop-filter:blur(8px);
+    transition:transform .12s ease,background .15s ease,border-color .15s ease;
+  }
+  a.btn:hover{background:rgba(255,255,255,.09);border-color:rgba(224,163,163,.38)}
+  a.btn:active{transform:scale(.985)}
+  a.btn .ico{
+    width:32px;height:32px;flex:0 0 32px;border-radius:9px;
+    display:flex;align-items:center;justify-content:center;font-size:17px;
+    background:rgba(224,163,163,.13);color:var(--rose);
+  }
+  a.btn .txt{flex:1;min-width:0}
+  a.btn .sub2{display:block;font-size:12px;font-weight:500;color:#9d7280;margin-top:2px}
+  a.btn .chevy{color:#7a5561;font-size:18px}
+  a.btn.primary{
+    background:linear-gradient(135deg,#e0a3a3,#c98a8a);
+    border:none;color:#2a1016;
+    box-shadow:0 10px 26px rgba(224,163,163,.22);
+  }
+  a.btn.primary .ico{background:rgba(42,16,22,.16);color:#2a1016}
+  a.btn.primary .sub2{color:#5c2f3a}
+  .socials{display:flex;gap:14px;margin-top:26px}
+  .socials a{
+    width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+    background:var(--glass);border:1px solid var(--line);color:var(--rose);text-decoration:none;font-size:19px;
+    transition:background .15s ease,transform .12s ease;
+  }
+  .socials a:hover{background:rgba(255,255,255,.09)}
+  .socials a:active{transform:scale(.96)}
+  .foot{margin-top:30px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#5f4049;text-align:center}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+
+<div class="cover"></div>
+
+<div class="wrap">
   <div class="avatar">P</div>
   <h1>Pozalar</h1>
   <div class="sub">Er-xotin uchun yaqinlik va pozalar.<br>Har kuni bitta maslahat.</div>
 
   <div class="links">
-    <a class="btn primary" href="https://t.me/CHANGE_TELEGRAM" target="_blank" rel="noopener">
-      <span class="ico">✈</span> Telegram kanal
+    <a class="btn primary" href="TELEGRAM_URL" target="_blank" rel="noopener">
+      <span class="ico">✈</span>
+      <span class="txt">Telegram kanal<span class="sub2">Yangi pozalar har kuni</span></span>
+      <span class="chevy">›</span>
     </a>
+
     <a class="btn" href="https://www.instagram.com/jinsiy_fantaziyaaa" target="_blank" rel="noopener">
-      <span class="ico">◎</span> Instagram
+      <span class="ico">◎</span>
+      <span class="txt">Instagram<span class="sub2">@jinsiy_fantaziyaaa</span></span>
+      <span class="chevy">›</span>
     </a>
-    <a class="btn" href="https://t.me/CHANGE_TELEGRAM" target="_blank" rel="noopener">
-      <span class="ico">★</span> Yangi pozalar
+
+    <a class="btn" href="TELEGRAM_URL" target="_blank" rel="noopener">
+      <span class="ico">★</span>
+      <span class="txt">Yangi pozalar<span class="sub2">Eng so'nggi to'plam</span></span>
+      <span class="chevy">›</span>
     </a>
-    <a class="btn" href="https://t.me/CHANGE_ADMIN" target="_blank" rel="noopener">
-      <span class="ico">✎</span> Bog'lanish
+
+    <a class="btn" href="ADMIN_URL" target="_blank" rel="noopener">
+      <span class="ico">✎</span>
+      <span class="txt">Bog'lanish<span class="sub2">Savol va takliflar</span></span>
+      <span class="chevy">›</span>
     </a>
   </div>
 
+  <div class="socials">
+    <a href="TELEGRAM_URL" target="_blank" rel="noopener" aria-label="Telegram">✈</a>
+    <a href="https://www.instagram.com/jinsiy_fantaziyaaa" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
+  </div>
+
   <div class="foot">Pozalar · 2026</div>
+</div>
+
 </body>
 </html>
